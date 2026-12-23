@@ -31,12 +31,20 @@ def test_start_launcher_missing_environment_and_space_path(tmp_path):
     assert missing.returncode == 1
     assert "setup_windows.bat" in missing.stdout
     venv.EnvBuilder(system_site_packages=True, with_pip=False).create(checkout / ".venv")
-    environment["PYTHONPATH"] = os.pathsep.join(
-        [
-            str(root / "src"),
-            str(root / ".venv" / "Lib" / "site-packages"),
-        ]
+    environment["PYTHONPATH"] = str(root / "src")
+    venv_python = checkout / ".venv" / "Scripts" / "python.exe"
+    check = subprocess.run(
+        [str(venv_python), "-c", "import sharedroom, qrcode, fastapi, uvicorn"],
+        env=environment,
+        capture_output=True,
+        text=True,
+        timeout=15,
     )
+    if check.returncode != 0:
+        pytest.skip(
+            "SharedRoom dependencies are not installed in this environment; "
+            "cannot validate launcher with a fresh venv without internet access."
+        )
     launched = subprocess.run(
         [os.environ["COMSPEC"], "/d", "/c", "start_room.bat", "--help"],
         cwd=checkout,

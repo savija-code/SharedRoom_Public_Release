@@ -2,9 +2,6 @@
 
 Every test uses tmp_path so no test ever touches the real user storage directory.
 """
-import os
-import time
-from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -133,9 +130,7 @@ def test_nonexistent_parent_creates_directory(tmp_path):
 def test_upload_and_download_isolated_storage(isolated_client, isolated_app):
     join_guest(isolated_client, isolated_app)
     payload = b"portable storage test content"
-    result = isolated_client.post(
-        "/api/files", files={"file": ("portable.txt", payload)}
-    )
+    result = isolated_client.post("/api/files", files={"file": ("portable.txt", payload)})
     assert result.status_code == 201, result.text
     record = result.json()
     file_id = record["id"]
@@ -219,9 +214,7 @@ def test_storage_isolation_between_directories(tmp_path):
 
 def test_expandvars_in_explicit_path(monkeypatch, tmp_path):
     monkeypatch.setenv("SHAREDROOM_CUSTOM_ROOT", str(tmp_path))
-    monkeypatch.setenv(
-        "SHAREDROOM_DATA_DIR", "%SHAREDROOM_CUSTOM_ROOT%/expanded_room"
-    )
+    monkeypatch.setenv("SHAREDROOM_DATA_DIR", "%SHAREDROOM_CUSTOM_ROOT%/expanded_room")
     import sharedroom.config as config
 
     if config.os.name == "nt":

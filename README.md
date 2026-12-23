@@ -144,7 +144,7 @@ and metadata together. Avoid editing active storage. Backup both `uploads` and
 
 ## Verify
 
-All automated tests use isolated temporary storage, never the real D-drive data.
+All automated tests use isolated temporary storage, never real user data.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
@@ -233,7 +233,7 @@ how to reproduce a real HTTP request without a second machine.
 
 **සිංහල / English:** Host laptop එකේ Python server එක UI සහ API දෙකම serve කරනවා.
 එකම Wi-Fi එකේ phone/laptop browser එක host IP එකට HTTP request යවනවා. Upload
-කරන bytes කොටස් වශයෙන් කියවලා D drive එකට save කරනවා; JSON එකේ filename,
+කරන bytes කොටස් වශයෙන් කියවලා local storage එකට save කරනවා; JSON එකේ filename,
 size සහ SHA-256 තියෙනවා. Download request එකේදී session එක පරීක්ෂා කරලා ඒ bytes
 browser එකට නැවත stream කරනවා. ඊළඟ learning exercise එක: test file එකක SHA-256
 එක Python `hashlib` වලින් ගණනය කරලා API value එක සමඟ සසඳන්න.

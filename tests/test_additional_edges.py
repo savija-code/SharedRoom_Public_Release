@@ -1,4 +1,5 @@
 import io
+import time
 from dataclasses import replace
 from urllib.parse import unquote
 
@@ -28,6 +29,7 @@ def test_pagination_search_and_unknown_file(client, app):
     join_guest(client, app)
     for name in ["Alpha.txt", "Beta.txt", "Gamma.txt"]:
         assert client.post("/api/files", files={"file": (name, name.encode())}).status_code == 201
+        time.sleep(0.01)
     first = client.get("/api/files?page_size=2").json()
     assert [item["display_name"] for item in first["items"]] == ["Gamma.txt", "Beta.txt"]
     assert (
