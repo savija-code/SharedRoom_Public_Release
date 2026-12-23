@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="dark light" name="color-scheme"/>
+  <meta content="A private file-sharing room on your trusted local network." name="description"/>
+  <title>
+   SharedRoom · Your local file room
+  </title>
+  <link href="/static/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+  <script src="/static/js/theme.js">
+  </script>
+  <link href="/static/css/styles.css" rel="stylesheet"/>
+  <script src="/static/js/app.js" type="module">
+  </script>
+ </head>
+ <body>
+  <a class="skip-link" href="#main">
+   Skip to content
+  </a>
+  <svg aria-hidden="true" class="icon-library" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <symbol id="i-mark" viewbox="0 0 24 24">
+     <rect height="10" rx="2" width="12" x="3" y="4">
+     </rect>
+     <rect height="10" rx="2" width="12" x="9" y="10">
+     </rect>
+    </symbol>
+    <symbol id="i-sun" viewbox="0 0 24 24">
+     <circle cx="12" cy="12" r="4">
+     </circle>
+     <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5">
+     </path>
+    </symbol>
+    <symbol id="i-moon" viewbox="0 0 24 24">
+     <path d="M20.5 13.5A9 9 0 0 1 10.5 3.5 9 9 0 1 0 20.5 13.5Z">
+     </path>
+    </symbol>
+    <symbol id="i-arrow" viewbox="0 0 24 24">
+     <path d="M4 12h16m-6-6 6 6-6 6">
+     </path>
+    </symbol>
+    <symbol id="i-upload" viewbox="0 0 24 24">
+     <path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5">
+     </path>
+    </symbol>
+    <symbol id="i-download" viewbox="0 0 24 24">
+     <path d="M12 3v13m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4">
+     </path>
+    </symbol>
+    <symbol id="i-file" viewbox="0 0 24 24">
+     <path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M8 13h8m-8 4h5">
+     </path>
+    </symbol>
+    <symbol id="i-image" viewbox="0 0 24 24">
+     <rect height="18" rx="3" width="18" x="3" y="3">
+     </rect>
+     <circle cx="8" cy="8" r="1.5">
+     </circle>
+     <path d="m3 17 5-5 4 4 4-5 5 6">
+     </path>
+    </symbol>
+    <symbol id="i-folder" viewbox="0 0 24 24">
+     <path d="M3 7V4h6l2 3h10v13H3V7Z">
+     </path>
+    </symbol>
+    <symbol id="i-refresh" viewbox="0 0 24 24">
+     <path d="M20 8A8 8 0 0 0 6 5L3 8m0-5v5h5M4 16a8 8 0 0 0 14 3l3-3m0 5v-5h-5">
+     </path>
+    </symbol>
+    <symbol id="i-search" viewbox="0 0 24 24">
+     <circle cx="10.5" cy="10.5" r="6.5">
+     </circle>
+     <path d="m16 16 5 5">
+     </path>
+    </symbol>
+    <symbol id="i-close" viewbox="0 0 24 24">
+     <path d="m6 6 12 12M6 18 18 6">
+     </path>
+    </symbol>
+    <symbol id="i-check" viewbox="0 0 24 24">
+     <path d="m5 12 4 4L19 6">
+     </path>
+    </symbol>
+    <symbol id="i-trash" viewbox="0 0 24 24">
+     <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7">
+     </path>
+    </symbol>
+    <symbol id="i-copy" viewbox="0 0 24 24">
+     <rect height="13" rx="2" width="12" x="8" y="8">
+     </rect>
+     <path d="M16 8V3H3v13h5">
+     </path>
+    </symbol>
+    <symbol id="i-lock" viewbox="0 0 24 24">
+     <rect height="11" rx="2" width="14" x="5" y="10">
+     </rect>
+     <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3">
+     </path>
+    </symbol>
+    <symbol id="i-wifi" viewbox="0 0 24 24">
+     <path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0">
+     </path>
+     <circle cx="12" cy="20" r=".5">
+     </circle>
+    </symbol>
+    <symbol id="i-exit" viewbox="0 0 24 24">
+     <path d="M9 4H4v16h5m0-8h12m-5-5 5 5-5 5">
+     </path>
+    </symbol>
+    <symbol id="i-info" viewbox="0 0 24 24">
+     <circle cx="12" cy="12" r="9">
+     </circle>
+     <path d="M12 11v6m0-10v1">
+     </path>
+    </symbol>
+    <symbol id="i-session-mobile" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M10 5h4m-3 14h2"></path></symbol>
+    <symbol id="i-session-tablet" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M11 18h2"></path></symbol>
+    <symbol id="i-session-desktop" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M12 17v4m-4 0h8"></path></symbol>
+   </defs>
+  </svg>
+  <div class="shell">
+   <header class="topbar">
+    <a aria-label="SharedRoom home" class="brand" href="/">
+     <span class="brand-mark">
+      <svg aria-hidden="true" class="icon">
+       <use href="#i-mark">
+       </use>
+      </svg>
+     </span>
+     <span>
+      SharedRoom
+      <span class="brand-sub">
+       A little closer. A lot simpler.
+      </span>
+     </span>
+    </a>
+    <div class="header-actions">
+     <span class="connection-chip" data-state="checking" id="connection-chip">
+      <span class="status-dot">
+      </span>
+      <span id="connection-label">
+       Connecting
+      </span>
+     </span>
+     <button aria-label="Switch to light theme" class="icon-button" id="theme-toggle" title="Switch theme" type="button">
+      <svg aria-hidden="true" class="icon">
+       <use href="#i-sun">
+       </use>
+      </svg>
+     </button>
+     <button class="button quiet" hidden="" id="logout" type="button">
+      <svg aria-hidden="true" class="icon">
+       <use href="#i-exit">
+       </use>
+      </svg>
+      <span>
+       Leave
+      </span>
+     </button>
+    </div>
+   </header>
+   <main id="main" tabindex="-1">
+    <div class="connection-banner" hidden="" id="connection-banner" role="status">
+     <svg aria-hidden="true" class="icon">
+      <use href="#i-info">
+      </use>
+     </svg>
+     <span id="connection-message">
+     </span>
+     <button class="button small" id="reconnect" type="button">
+      Try again
+     </button>
+    </div>
+    <p class="boot-status" id="boot-status" role="status">
+     Opening your local room…
+    </p>
+    <section aria-labelledby="join-heading" class="join-layout" hidden="" id="join-view">
+     <div class="join-intro">
+      <span class="eyebrow">
+       <span class="tiny-line">
+       </span>
+       LESS DISTANCE. LESS FRICTION.
+      </span>
+      <h1 id="join-heading">
+       Your devices.
+       <br/>
+       Your files.
+       <span>
+        One room.
+       </span>
+      </h1>
+      <p class="intro-copy">
+       A simple space to share what you need,
+       <br class="desktop-only"/>
+       with the devices right beside you.
+      </p>
+      <div aria-hidden="true" class="device-motif" role="presentation">
+       <div class="motif-orbit orbit-one">
+       </div>
+       <div class="motif-orbit orbit-two">
+       </div>
+       <div class="device-laptop">
+        <div class="device-screen">
+         <span class="motif-file">
+         </span>
+         <span class="motif-file small-file">
+         </span>
+        </div>
+        <div class="device-base">
+        </div>
+       </div>
+       <span class="motif-connection">
+        <svg class="icon">
+         <use href="#i-arrow">
+         </use>
+        </svg>
+       </span>
+       <div class="device-phone">
+        <span>
+        </span>
+        <div class="phone-file">
+        </div>
+       </div>
+      </div>
+      <div class="benefits">
+       <span>
+        <svg aria-hidden="true" class="icon">
+         <use href="#i-check">
+         </use>
+        </svg>
+        No accounts to create
+       </span>
+       <span>
+        <svg aria-hidden="true" class="icon">
+         <use href="#i-check">
+         </use>
+        </svg>
+        Files stay on the host
+       </span>
+       <span>
+        <svg aria-hidden="true" class="icon">
+         <use href="#i-check">
+         </use>
+        </svg>
+        Works without internet
+       </span>
+      </div>
+     </div>
+     <div class="join-card card">
+      <span class="card-emblem">
+       <svg aria-hidden="true" class="icon">
+        <use href="#i-mark">
+        </use>
+       </svg>
+      </span>
+      <h2>
+       Join SharedRoom
+      </h2>
+      <p>
+       Good things are just a code away.
+      </p>
+      <form id="join-form">
+       <label for="room-code">
+        Room code
+        <span class="field-hint">
+         8 characters
+        </span>
+       </label>
+       <input aria-describedby="code-help join-error" autocapitalize="characters" autocomplete="off" class="code-input" id="room-code" maxlength="8" minlength="8" name="code" pattern="[A-Za-z0-9]{8}" placeholder="XXXXXXXX" required="" spellcheck="false"/>
+       <p class="input-help" id="code-help">
+        Ask your host for the temporary room code.
+       </p>
+       <label for="display-name">
+        Your name
+        <span class="optional">
+         optional
+        </span>
+       </label>
+       <input autocomplete="nickname" id="display-name" maxlength="40" name="display_name" placeholder="How should we call you?"/>
+       <p class="inline-error" hidden="" id="join-error" role="alert">
+       </p>
+       <button class="button primary full-width" id="join-submit" type="submit">
+        <span>
+         Join room
+        </span>
+        <svg aria-hidden="true" class="icon">
+         <use href="#i-arrow">
+         </use>
+        </svg>
+       </button>
+      </form>
+      <div class="join-note">
+       <svg aria-hidden="true" class="icon">
+        <use href="#i-wifi">
+        </use>
+       </svg>
+       Same Wi-Fi required
+       <span>
+        ·
+       </span>
+       <button class="text-button" data-help="" type="button">
+        Connection help
+       </button>
+      </div>
+      <div class="host-entry" hidden="" id="host-entry">
+       Hosting this room?
+       <button class="text-button" id="host-login-open" type="button">
+        Open host login
+        <span aria-hidden="true">
+         ↗
+        </span>
+       </button>
+      </div>
+     </div>
+    </section>
+    <section aria-labelledby="room-heading" hidden="" id="room-view">
+     <div class="workspace-heading">
+      <div>
+       <span class="eyebrow" id="role-label">
+        YOUR LOCAL ROOM
+       </span>
+       <h1 id="room-heading">
+        Share files across your devices.
+       </h1>
+       <p>
+        A private room on your local network.
+       </p>
+      </div>
+      <div class="workspace-actions">
+       <span class="user-pill" id="user-pill">
+       </span>
+       <button aria-controls="invite-dialog" aria-haspopup="dialog" class="button" disabled="" hidden="" id="invite-open-header" type="button">
+        <svg aria-hidden="true" class="icon">
+         <use href="#i-mark">
+         </use>
+        </svg>
+        Invite devices
+       </button>
+      </div>
+     </div>
+     <section aria-label="Host room statistics" class="host-metrics" hidden="" id="host-metrics">
+      <article class="metric-card card">
+       <span class="metric-icon">
+        <svg aria-hidden="true" class="icon">
+         <use href="#i-folder">
+         </use>
+        </svg>
+       </span>
+       <div>
+        <h2>
+         Stored files
+        </h2>
+        <strong id="host-file-count">
+         —
+        </strong>
+       </div>
+       <span class="metric-caption">
+        Ready to download
+       </span>
+      </article>
+      <button aria-controls="sessions-dialog" aria-haspopup="dialog" aria-label="View recently active sessions" class="metric-card card metric-card-action" id="recent-sessions-open" type="button">
+       <span class="metric-icon">
+        <svg aria-hidden="true" class="icon">
+         <use href="#i-wifi">
+         </use>
+        </svg>
+       </span>
+       <span class="metric-content">
+        <span class="metric-label">
+         Recently active
+        </span>
+        <strong id="host-recent-count">
+         —
+        </strong>
+       </span>
+       <span class="metric-caption">
+        Active in last minute
+        <svg aria-hidden="true" class="icon"><use href="#i-arrow"></use></svg>
+       </span>
+      </button>
+      <article class="metric-card card storage-metric">
+       <span class="metric-icon">
+        <svg aria-hidden="true" class="icon">
+         <use href="#i-file">
+         </use>
+        </svg>
+       </span>
+       <div>
+        <h2>
+         Storage used
+        </h2>
+        <strong id="storage-used">
+         —
+        </strong>
+        <span class="metric-capacity" id="storage-capacity">
+        </span>
+       </div>
+       <progress aria-label="Room storage used" id="storage-meter" max="100" value="0">
+       </progress>
+       <p class="storage-remaining" id="storage-remaining">
+       </p>
+      </article>
+     </section>
+     <div class="workspace-grid">
+      <div class="work-panel">
+       <section aria-labelledby="upload-heading" class="dropzone card" id="dropzone">
+        <span class="upload-emblem">
+         <svg aria-hidden="true" class="icon">
+          <use href="#i-upload">
+          </use>
+         </svg>
+        </span>
+        <h2 id="upload-heading">
+         <span class="mouse-copy">
+          Drop files to share
+         </span>
+         <span class="touch-copy">
+          Tap to choose files
+         </span>
+        </h2>
+        <p class="mouse-copy">
+         A photo, a document, a little bit of everything.
+        </p>
+        <p class="touch-copy">
+         Send something to the room.
+        </p>
+        <button class="button primary" id="browse-files" type="button">
+         <svg aria-hidden="true" class="icon">
+          <use href="#i-upload">
+          </use>
+         </svg>
+         Choose files
+        </button>
+        <input aria-label="Select files to upload" class="visually-hidden" id="file-input" multiple="" tabindex="-1" type="file"/>
+        <p class="upload-limits" id="upload-limits">
+        </p>
+       </section>
+       <section aria-labelledby="transfer-heading" class="transfer-panel card" hidden="" id="transfer-panel">
+        <div class="section-heading">
+         <h2 id="transfer-heading">
+          Transfers
+          <span class="count-badge" id="transfer-count">
+          </span>
+         </h2>
+         <button class="text-button" id="clear-transfers" type="button">
+          Clear finished
+         </button>
+        </div>
+        <ul class="transfer-list" id="transfer-list">
+        </ul>
+       </section>
+       <section aria-labelledby="files-heading" class="files-panel card">
+        <div class="files-heading">
+         <h2 id="files-heading">
+          Shared files
+          <span class="count-badge" id="file-count">
+           0
+          </span>
+         </h2>
+         <button aria-label="Refresh shared files" class="icon-button" id="refresh-files" title="Refresh files" type="button">
+          <svg aria-hidden="true" class="icon">
+           <use href="#i-refresh">
+           </use>
+          </svg>
+         </button>
+        </div>
+        <div class="search-field">
+         <svg aria-hidden="true" class="icon">
+          <use href="#i-search">
+          </use>
+         </svg>
+         <input aria-label="Search shared filenames" id="file-search" maxlength="180" placeholder="Find something in this room…" type="search"/>
+        </div>
+        <p class="inline-error files-error" hidden="" id="files-error" role="alert">
+        </p>
+        <p class="list-status" id="list-status" role="status">
+        </p>
+        <ul class="file-list" id="file-list">
+        </ul>
+        <div class="empty-state" hidden="" id="empty-state">
+         <span class="empty-icon">
+          <svg aria-hidden="true" class="icon">
+           <use href="#i-folder">
+           </use>
+          </svg>
+         </span>
+         <h3 id="empty-title">
+          No files shared yet
+         </h3>
+         <p id="empty-copy">
+          Send the first one. It will appear here for everyone in the room.
+         </p>
+        </div>
+        <button class="button load-more" hidden="" id="load-more" type="button">
+         Show more files
+        </button>
+        <div class="files-footer">
+         <span class="status-dot">
+         </span>
+         Shared with this room
+         <span class="auto-refresh-note">
+          Updates every 8 seconds
+         </span>
+        </div>
+       </section>
+      </div>
+      <aside class="room-sidebar">
+       <details class="room-info card" id="room-info" open="">
+        <summary>
+         <span>
+          <svg aria-hidden="true" class="icon">
+           <use href="#i-wifi">
+           </use>
+          </svg>
+          Room details
+         </span>
+         <span aria-hidden="true" class="summary-chevron">
+          ⌄
+         </span>
+        </summary>
+        <div class="room-info-content">
+         <div class="room-identity">
+          <span class="room-avatar">
+           <svg aria-hidden="true" class="icon">
+            <use href="#i-mark">
+            </use>
+           </svg>
+          </span>
+          <div>
+           <strong>
+            SharedRoom
+           </strong>
+           <span id="sidebar-connection">
+            Local network
+           </span>
+          </div>
+          <span class="status-dot">
+          </span>
+         </div>
+         <p class="info-label">
+          YOU'RE CONNECTED TO
+         </p>
+         <p class="room-address" id="current-url">
+         </p>
+         <div class="room-limits">
+          <div>
+           <span>
+            Per file
+           </span>
+           <strong id="sidebar-file-limit">
+           </strong>
+          </div>
+          <div>
+           <span>
+            Room capacity
+           </span>
+           <strong id="sidebar-total-limit">
+           </strong>
+          </div>
+         </div>
+         <p class="sidebar-caption">
+          Everyone with the current room code can upload and download shared files.
+         </p>
+         <button class="text-button" data-help="" type="button">
+          Need a hand connecting?
+          <span aria-hidden="true">
+           ↗
+          </span>
+         </button>
+        </div>
+       </details>
+       <section aria-labelledby="host-heading" class="host-panel card" hidden="" id="host-panel">
+        <div class="section-heading">
+         <h2 id="host-heading">
+          <svg aria-hidden="true" class="icon">
+           <use href="#i-mark">
+           </use>
+          </svg>
+          Invite devices
+         </h2>
+         <span class="host-badge">
+          HOST
+         </span>
+        </div>
+        <p class="invite-card-copy">
+         A nearby device. The same local room.
+        </p>
+        <p class="interface-label" id="preferred-interface">
+         Checking available interfaces?
+        </p>
+        <input aria-label="Selected local join URL" class="invite-url-preview" id="invite-url-preview" placeholder="No LAN invite URL available" readonly=""/>
+        <div class="invite-card-actions">
+         <button aria-controls="invite-dialog" aria-haspopup="dialog" class="button primary" disabled="" id="invite-open" type="button">
+          <svg aria-hidden="true" class="icon">
+           <use href="#i-mark">
+           </use>
+          </svg>
+          Show QR
+         </button>
+         <button class="button" disabled="" id="copy-invite-link" type="button">
+          <svg aria-hidden="true" class="icon">
+           <use href="#i-copy">
+           </use>
+          </svg>
+          <span>
+           Copy link
+          </span>
+         </button>
+        </div>
+        <p class="invite-card-note" id="invite-card-note">
+         Connect both devices to the same trusted Wi-Fi or LAN.
+        </p>
+       </section>
+       <div class="security-note">
+        <svg aria-hidden="true" class="icon">
+         <use href="#i-lock">
+         </use>
+        </svg>
+        <div>
+         <strong>
+          Close by. Keep it trusted.
+         </strong>
+         <p data-https-text="Trusted LAN only — HTTPS encrypts this connection. Share with people you know.">
+          Trusted LAN only — HTTP is not encrypted. Share on a private network with people you know.
+         </p>
+        </div>
+       </div>
+      </aside>
+     </div>
+     <details class="management-panel card" hidden="" id="host-management">
+      <summary>
+       <span>
+        <svg aria-hidden="true" class="icon">
+         <use href="#i-lock">
+         </use>
+        </svg>
+        Room management
+       </span>
+       <span aria-hidden="true" class="summary-chevron">
+        ⌄
+       </span>
+      </summary>
+      <div class="management-content">
+       <div class="storage-location">
+        <p class="info-label">
+         STORED ON THIS LAPTOP
+        </p>
+        <p class="storage-path" id="storage-path">
+        </p>
+       </div>
+       <div class="management-actions">
+        <p>
+         Rotating the code signs out current guests. Stored files stay on this laptop.
+        </p>
+        <button class="button danger-outline full-width" id="rotate-code" type="button">
+         <svg aria-hidden="true" class="icon">
+          <use href="#i-refresh">
+          </use>
+         </svg>
+         Rotate room code
+        </button>
+       </div>
+       <p class="management-stop">
+        To end the room, press Ctrl+C in the host terminal. Your stored files stay.
+       </p>
+       <p class="inline-error" hidden="" id="host-error" role="alert">
+       </p>
+      </div>
+     </details>
+    </section>
+   </main>
+   <footer class="site-footer">
+    <span class="developer-credit">
+     Designed &amp; Developed by Savija Rumeth
+    </span>
+    <span>
+     <svg aria-hidden="true" class="icon">
+      <use href="#i-lock">
+      </use>
+     </svg>
+     Trusted LAN only
+     <span class="footer-separator">
+      ·
+     </span>
+     <span data-https-text="HTTPS connection">HTTP is not encrypted</span>
+    </span>
+   </footer>
+  </div>
+  <div aria-atomic="false" aria-live="polite" class="toast-region" id="toast-region">
+  </div>
+  <div aria-live="polite" class="visually-hidden" id="announcer" role="status">
+  </div>
+  <dialog aria-describedby="sessions-description" aria-labelledby="sessions-heading" class="sessions-dialog" id="sessions-dialog">
+   <div class="dialog-heading">
+    <h2 id="sessions-heading" tabindex="-1"><svg aria-hidden="true" class="icon"><use href="#i-wifi"></use></svg>Connected Sessions</h2>
+    <button aria-label="Close Connected Sessions" class="icon-button" data-close-dialog="" type="button"><svg aria-hidden="true" class="icon"><use href="#i-close"></use></svg></button>
+   </div>
+   <p id="sessions-description">Sessions active within the last <span id="sessions-window">60</span> seconds, including the Host. Recent request activity does not guarantee a continuously connected device.</p>
+   <p class="sessions-feedback" id="sessions-feedback" role="status" hidden=""></p>
+   <p class="inline-error" id="sessions-error" role="alert" hidden=""></p>
+   <div class="sessions-empty" id="sessions-empty" hidden=""><svg aria-hidden="true" class="icon"><use href="#i-wifi"></use></svg><h3>No recent session activity</h3><p>Sessions appear here when they use the room. Refreshing will check again.</p></div>
+   <ul aria-label="Recently active sessions" class="session-list" id="sessions-list"></ul>
+   <div class="sessions-footer"><p id="sessions-updated"></p><button class="text-button" id="sessions-refresh" type="button">Refresh sessions</button></div>
+   <p class="sessions-privacy">Names are unverified labels. Device and browser categories are approximate.</p>
+  </dialog>
+  <dialog aria-describedby="invite-description" aria-labelledby="invite-heading" class="invite-dialog" id="invite-dialog">
+   <div class="dialog-heading">
+    <div>
+     <span class="eyebrow">
+      YOUR LOCAL NETWORK
+     </span>
+     <h2 id="invite-heading" tabindex="-1">
+      Invite a device
+     </h2>
+    </div>
+    <button aria-label="Close invitation" class="icon-button" data-close-dialog="" type="button">
+     <svg aria-hidden="true" class="icon">
+      <use href="#i-close">
+      </use>
+     </svg>
+    </button>
+   </div>
+   <p id="invite-description">
+    Connect to the same Wi-Fi, then scan or open the link. Enter the room code separately.
+   </p>
+   <p class="interface-label" id="invite-interface-label">
+   </p>
+   <div class="invite-qr-slot" id="invite-qr-slot">
+    <div class="qr-container" id="qr-container">
+     <img alt="QR code for the selected local join URL" height="208" id="join-qr" width="208"/>
+    </div>
+    <p class="qr-caption" id="qr-caption">
+     Scan to open. Share the code separately.
+    </p>
+   </div>
+   <div class="invite-address">
+    <label for="join-url">
+     Local join link
+    </label>
+    <div class="copy-field invite-link-field">
+     <input aria-label="Join URL" id="join-url" readonly=""/>
+     <button aria-label="Copy join URL" class="icon-button" disabled="" id="copy-url" title="Copy join URL" type="button">
+      <svg aria-hidden="true" class="icon">
+       <use href="#i-copy">
+       </use>
+      </svg>
+     </button>
+    </div>
+   </div>
+   <div class="room-code-box invite-code-box">
+    <span>
+     ROOM CODE · ENTER SEPARATELY
+    </span>
+    <strong id="host-room-code">
+    </strong>
+   </div>
+   <details class="interface-options">
+    <summary>
+     Other network interfaces
+    </summary>
+    <label for="interface-select">
+     Choose a local interface
+    </label>
+    <select id="interface-select">
+    </select>
+    <p class="input-help">
+     Virtual and VPN interfaces may not reach nearby devices. Your selection stays in this page only.
+    </p>
+   </details>
+   <details class="invite-help">
+    <summary>
+     Trouble connecting?
+    </summary>
+    <p>
+     Use the same reachable Wi-Fi or LAN. Check VPN/client isolation and ask the host owner to review Windows Firewall rules for this app. Keep the host awake with SharedRoom running.
+    </p>
+   </details>
+    <p class="invite-security" data-https-text="Trusted LAN only — HTTPS connection.">
+    Trusted LAN only — HTTP is not encrypted.
+   </p>
+   <p class="copy-feedback" id="invite-feedback" role="status">
+   </p>
+  </dialog>
+  <dialog aria-labelledby="host-login-heading" id="host-dialog">
+   <div class="dialog-heading">
+    <h2 id="host-login-heading">
+     Host login
+    </h2>
+    <button aria-label="Close host login" class="icon-button" data-close-dialog="" type="button">
+     <svg aria-hidden="true" class="icon">
+      <use href="#i-close">
+      </use>
+     </svg>
+    </button>
+   </div>
+   <p>
+    Use the private admin token printed in your host terminal. It changes at every start.
+   </p>
+   <form id="host-login-form">
+    <label for="host-token">
+     Admin token
+    </label>
+    <input aria-describedby="host-login-error" autocomplete="off" id="host-token" maxlength="200" required="" type="password"/>
+    <p class="inline-error" hidden="" id="host-login-error" role="alert">
+    </p>
+    <button class="button primary full-width" type="submit">
+     Enter as host
+     <svg aria-hidden="true" class="icon">
+      <use href="#i-arrow">
+      </use>
+     </svg>
+    </button>
+   </form>
+  </dialog>
+  <dialog aria-labelledby="confirm-heading" id="confirm-dialog">
+   <h2 id="confirm-heading">
+   </h2>
+   <p id="confirm-message">
+   </p>
+   <div class="dialog-actions">
+    <button class="button" id="confirm-cancel" type="button">
+     Cancel
+    </button>
+    <button class="button danger" id="confirm-accept" type="button">
+     Confirm
+    </button>
+   </div>
+  </dialog>
+  <dialog aria-labelledby="help-heading" id="help-dialog">
+   <div class="dialog-heading">
+    <h2 id="help-heading">
+     A room within reach
+    </h2>
+    <button aria-label="Close connection help" class="icon-button" data-close-dialog="" type="button">
+     <svg aria-hidden="true" class="icon">
+      <use href="#i-close">
+      </use>
+     </svg>
+    </button>
+   </div>
+   <ol class="help-steps">
+    <li>
+     Connect both devices to the same trusted Wi-Fi or LAN.
+    </li>
+    <li>
+     Ask the host for a LAN URL from their terminal or host controls. On a guest device, “localhost” points to that guest.
+    </li>
+    <li>
+     Open the URL or scan the host's QR, then enter the current room code.
+    </li>
+   </ol>
+   <p>
+    If it won't connect, check the chosen IPv4, VPN, guest Wi-Fi isolation, and Windows Firewall. Ask the host owner to review the effective rules; do not add broad access for Python.
+   </p>
+   <p>
+    <span data-https-text="The host laptop must stay awake with SharedRoom running. HTTPS encrypts this connection; keep sharing on your trusted LAN.">The host laptop must stay awake with SharedRoom running. HTTP traffic is unencrypted; avoid public or untrusted Wi-Fi.</span>
+   </p>
+  </dialog>
+  <noscript>
+   <p class="noscript-note">
+    Enable JavaScript to join this local file-sharing room.
+   </p>
+  </noscript>
+ </body>
+</html>

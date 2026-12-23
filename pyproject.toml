@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sharedroom"
+version = "1.0.0"
+description = "A private, locally served file-sharing room for your trusted LAN"
+requires-python = ">=3.11,<3.15"
+license = "MIT"
+authors = [{name = "Savija Rumeth"}]
+dependencies = [
+  "fastapi>=0.141.1,<0.142",
+  "starlette>=1.7,<1.8",
+  "uvicorn>=0.54,<0.55",
+  "python-multipart>=0.0.22,<0.1",
+  "qrcode>=8.2,<9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<10", "httpx>=0.28,<0.29", "ruff>=0.11,<1"]
+browser = ["playwright>=1.50,<2"]
+
+[project.scripts]
+sharedroom = "sharedroom.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sharedroom = ["templates/*.html", "static/css/*.css", "static/js/*.js", "static/img/*.svg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
